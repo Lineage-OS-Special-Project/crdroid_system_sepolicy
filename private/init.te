@@ -887,3 +887,6 @@ neverallow { domain -init } keystore_listen_prop:property_service set;
 
 # Only init can set ro.init.mnt_ns.count
 neverallow { domain -init } init_mnt_ns_prop:property_service set;
+
+# CLOCK_BOOTTIME_ALARM is used by the auto-reboot feature
+allow init self:global_capability2_class_set wake_alarm;
